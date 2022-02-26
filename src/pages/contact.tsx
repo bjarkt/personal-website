@@ -7,7 +7,7 @@ export default function Contact() {
       <ul>
         <li>
           <p>
-            Email: <a href="mailto:688414+bjarkt@users.noreply.github.com">688414+bjarkt@users.noreply.github.com</a>
+            Email: <a href="mailto:[REDACTED]">[REDACTED]</a>
           </p>
         </li>
       </ul>
