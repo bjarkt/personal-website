@@ -23,7 +23,7 @@
       },
       "name": "Recipes API",
       "urls": {
-        "github": "https://github.com/bjarke-xyz/recipesapi"
+        "github": "https://github.com/bjarkt/recipesapi"
       }
     },
     {
@@ -42,12 +42,11 @@
       },
       "name": "Rasende2",
       "urls": {
-        "main": "https://rasende.bjarke.xyz",
-        "github": "https://github.com/bjarke-xyz/rasende2"
+        "main": "https://rasende.bjarke.xyz"
       }
     },
     {
-      "description": "HTTP API and frontend for getting fuel prices. The API returns todays, yesterdays, and tomorrows price, and a translated message (danish or english) describing the prices. Created to be used together with an iOS shortcut/Siri, so it can be used while driving. The frontend consumes the API to create the yesterday/today/tomorrow view, which also displays if the price has changed during the day. See GitHub README for more information.",
+      "description": "HTTP API and frontend for getting fuel prices. The API returns todays, yesterdays, and tomorrows price, and a translated message (danish or english) describing the prices. Created to be used together with an iOS shortcut/Siri, so it can be used while driving. The frontend consumes the API to create the yesterday/today/tomorrow view, which also displays if the price has changed during the day.",
       "disabled": false,
       "images": [
         {
@@ -68,8 +67,7 @@
       },
       "name": "Fuelprices",
       "urls": {
-        "main": "https://fuelprices.bjarke.xyz",
-        "github": "https://github.com/bjarke-xyz/div#api-fuelprices"
+        "main": "https://fuelprices.bjarke.xyz"
       }
     },
     {
@@ -88,8 +86,7 @@
       },
       "name": "Timetracker",
       "urls": {
-        "main": "https://div.bjarke.xyz/timetracker/",
-        "github": "https://github.com/bjarke-xyz/div/tree/main/frontend/timetracker"
+        "main": "https://div.bjarke.xyz/timetracker/"
       }
     },
     {
@@ -109,8 +106,7 @@
       },
       "name": "Vejr Aggregator",
       "urls": {
-        "main": "https://div.bjarke.xyz/va/",
-        "github": "https://github.com/bjarke-xyz/div/tree/main/frontend/va"
+        "main": "https://div.bjarke.xyz/va/"
       }
     },
     {
@@ -130,7 +126,7 @@
       "name": "Personal Website",
       "urls": {
         "main": "https://bjarke.xyz",
-        "github": "https://github.com/bjarke-xyz/personal-website"
+        "github": "https://github.com/bjarkt/personal-website"
       }
     },
     {
@@ -149,8 +145,7 @@
       },
       "name": "Shopping List",
       "urls": {
-        "main": "https://slv4.bjarke.xyz/",
-        "github": "https://github.com/bjarke-xyz/shoppinglist-api"
+        "main": "https://slv4.bjarke.xyz/"
       }
     },
     {

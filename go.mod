@@ -1,3 +1,3 @@
-module github.com/bjarke-xyz/personalwebsite
+module github.com/bjarkt/personal-website
 
 go 1.23.0
