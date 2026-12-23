@@ -29,6 +29,7 @@ type PageData struct {
 
 type ProjectsData struct {
 	PageData
+	Newer    []Project
 	Projects []Project
 }
 
@@ -64,9 +65,10 @@ func parsePage(file string, data any) (*Page, error) {
 
 func buildRoutes() map[string]*Page {
 	postsPages := mustLoadPosts()
+	projects := mustLoadProjects()
 	var pages = map[string]*Page{
 		"/":          mustParsePage("index.html", PageData{Title: "Hi 👋 | Bjarke"}),
-		"/projects/": mustParsePage("projects.html", ProjectsData{PageData: PageData{Title: "Projects | Bjarke"}, Projects: mustLoadProjects()}),
+		"/projects/": mustParsePage("projects.html", ProjectsData{PageData: PageData{Title: "Projects | Bjarke"}, Newer: enabled(projects.Newer), Projects: enabled(projects.Websites)}),
 		"/contact/":  mustParsePage("contact.html", PageData{Title: "Contact | Bjarke"}),
 		"/posts/":    mustParsePage("posts.html", PostsData{PageData: PageData{Title: "Posts | Bjarke"}, Posts: postsPages}),
 	}
@@ -116,6 +118,7 @@ func build(verbose bool) error {
 }
 
 type Projects struct {
+	Newer    []Project `json:"newer"`
 	Websites []Project `json:"websites"`
 }
 
@@ -142,34 +145,33 @@ type ProjectImages struct {
 	Alt    string `json:"alt"`
 }
 
-func loadProjects() ([]Project, error) {
+func loadProjects() (*Projects, error) {
+	projectsBytes, err := os.ReadFile("./data/projects.json")
+	if err != nil {
+		return nil, fmt.Errorf("failed to read projects file: %w", err)
+	}
 	projects := &Projects{}
-	projectsFile, err := os.Open("./data/projects.json")
-	if err != nil {
-		return projects.Websites, fmt.Errorf("failed to open projects file: %w", err)
+	if err := json.Unmarshal(projectsBytes, projects); err != nil {
+		return nil, fmt.Errorf("failed to unmarshal projects: %w", err)
 	}
-	projectsBytes, err := io.ReadAll(projectsFile)
-	if err != nil {
-		return projects.Websites, fmt.Errorf("failed to read projects file: %w", err)
-	}
-	err = json.Unmarshal(projectsBytes, &projects)
-	if err != nil {
-		return projects.Websites, fmt.Errorf("failed to unmarshal project to json: %v", err)
-	}
-	websites := make([]Project, 0, len(projects.Websites))
-	for _, website := range projects.Websites {
-		if !website.Disabled {
-			websites = append(websites, website)
-		}
-	}
-	return websites, nil
+	return projects, nil
 }
-func mustLoadProjects() []Project {
+func mustLoadProjects() *Projects {
 	projects, err := loadProjects()
 	if err != nil {
 		log.Fatalf("failed to load projects: %v", err)
 	}
 	return projects
+}
+
+func enabled(projects []Project) []Project {
+	result := make([]Project, 0, len(projects))
+	for _, project := range projects {
+		if !project.Disabled {
+			result = append(result, project)
+		}
+	}
+	return result
 }
 
 func mustLoadPosts() []*PostPage {

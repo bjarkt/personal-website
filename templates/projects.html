@@ -1,39 +1,50 @@
 {{define "content"}}
+<h2>Newer projects</h2>
+<p>
+    AI wrote most of the code for these. I decided what to build and how it should work, and tested that it did, but I
+    haven't reviewed most of the code. The projects further down are from before that.
+</p>
 <div class="projects">
+    {{ range .Newer }}{{ template "project" . }}{{ end }}
+</div>
 
-    {{ range .Projects }}
-    <div class="project">
-        <h3 class="project__title">{{ .Name }}</h3>
-        <p class="project__dates">
-            <time datetime="{{ .Dates.From }}" title="{{ .Dates.From }}">{{ .Dates.From.Format "Jan 2006" }}</time>
-            {{if .Dates.To }}
-            - <time datetime="{{ .Dates.To }}" title="{{ .Dates.To }}">{{ .Dates.To.Format "Jan 2006" }}</time>
-            {{end}}
-        </p>
-        <div class="project__images">
-            {{ range .Images }}
-            <a target="_blank" href="/assets/img/projects/{{ .File }}" alt="{{ .Alt }}">
-                <img loading="lazy" src="/assets/img/projects/thumb-{{ .File }}" width="{{ .Width }}"
-                    height="{{ .Height }}" alt="{{ .Alt }}" />
-            </a>
-            {{ end }}
-        </div>
-        <p class="project__description">
-            {{ .Description }}
-        </p>
-        <ul class="list">
-            {{ if .Urls.Main }}
-            <li class="list-item">
-                <a target="_blank" href="{{.Urls.Main}}">{{ .Urls.Main }}</a>
-            </li>
-            {{ end }}
-            {{ if .Urls.Github }}
-            <li class="list-item">
-                <a target="_blank" href="{{.Urls.Github}}">{{ .Urls.Github }}</a>
-            </li>
-            {{ end }}
-        </ul>
+<h2 class="projects__heading">Earlier projects</h2>
+<div class="projects">
+    {{ range .Projects }}{{ template "project" . }}{{ end }}
+</div>
+{{end}}
+
+{{define "project"}}
+<div class="project">
+    <h3 class="project__title">{{ .Name }}</h3>
+    <p class="project__dates">
+        <time datetime="{{ .Dates.From }}" title="{{ .Dates.From }}">{{ .Dates.From.Format "Jan 2006" }}</time>
+        {{if .Dates.To }}
+        - <time datetime="{{ .Dates.To }}" title="{{ .Dates.To }}">{{ .Dates.To.Format "Jan 2006" }}</time>
+        {{end}}
+    </p>
+    <div class="project__images">
+        {{ range .Images }}
+        <a target="_blank" href="/assets/img/projects/{{ .File }}" alt="{{ .Alt }}">
+            <img loading="lazy" src="/assets/img/projects/thumb-{{ .File }}" width="{{ .Width }}"
+                height="{{ .Height }}" alt="{{ .Alt }}" />
+        </a>
+        {{ end }}
     </div>
-    {{ end }}
+    <p class="project__description">
+        {{ .Description }}
+    </p>
+    <ul class="list">
+        {{ if .Urls.Main }}
+        <li class="list-item">
+            <a target="_blank" href="{{.Urls.Main}}">{{ .Urls.Main }}</a>
+        </li>
+        {{ end }}
+        {{ if .Urls.Github }}
+        <li class="list-item">
+            <a target="_blank" href="{{.Urls.Github}}">{{ .Urls.Github }}</a>
+        </li>
+        {{ end }}
+    </ul>
 </div>
 {{end}}

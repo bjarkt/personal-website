@@ -1,4 +1,54 @@
 {
+  "newer": [
+    {
+      "description": "Helps you compare apartments when buying a home in Denmark. Paste a listing link and it works out the real monthly cost, travel time to work and what's nearby. It can also read a housing association's documents with an LLM and flag risks. Written in Go with SQLite.",
+      "disabled": false,
+      "images": [
+        {
+          "file": "bolig.webp",
+          "width": 600,
+          "height": 425,
+          "alt": "Screenshot of a table comparing apartments"
+        }
+      ],
+      "dates": {
+        "from": "2026-08-01T12:00:00+02:00"
+      },
+      "name": "Bolig",
+      "urls": {
+        "main": "https://bolig.bjarke.xyz"
+      }
+    },
+    {
+      "description": "Collects the RSS feeds I follow in one list. I tick the articles I want to read, and it turns them into an e-book for my Kobo. Written in Go with SQLite, and works without JavaScript.",
+      "disabled": false,
+      "images": [
+        {
+          "file": "reader.webp",
+          "width": 600,
+          "height": 583,
+          "alt": "Screenshot of a list of articles from RSS feeds"
+        }
+      ],
+      "dates": {
+        "from": "2026-08-01T12:00:00+02:00"
+      },
+      "name": "Reader",
+      "urls": {
+        "main": "https://reader.bjarke.xyz"
+      }
+    },
+    {
+      "description": "Handles login, file storage, queues, push notifications and analytics for my other apps. It's a single Go program with one SQLite database.",
+      "disabled": false,
+      "images": [],
+      "dates": {
+        "from": "2026-08-01T12:00:00+02:00"
+      },
+      "name": "bxyzcloud",
+      "urls": {}
+    }
+  ],
   "websites": [
     {
       "description": "GraphQL API for a recipe website. Created using C# and the <a class='with-underline' target='_blank' href='https://chillicream.com/docs/hotchocolate/'>Hot Chocolate</a> GraphQL framework. The NoSQL document database Firestore was used as a database, and Google Cloud Storage was used for image storage. Integrated with PartnerAds and Adtraction to support affiliate marketing, enabling features like linking to cooking equipment in recipes. Built in collaboration with a friend, who worked on the frontend.",
