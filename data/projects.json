@@ -140,14 +140,13 @@
       }
     },
     {
-      "description": "Shows the weather forecast from multiple sources. Built using React and Hono. Frontend is made with React and Tailwind CSS.",
+      "description": "Shows the weather forecast from multiple sources, their average, and how much they agree. The backend is written in Go, and the frontend is made with React and Tailwind CSS.",
       "disabled": false,
-      "img": "va2.webp",
       "images": [
         {
-          "file": "va2.webp",
+          "file": "va3.webp",
           "width": 600,
-          "height": 565,
+          "height": 624,
           "alt": "Screenshot of va"
         }
       ],
