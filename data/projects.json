@@ -96,20 +96,20 @@
       }
     },
     {
-      "description": "HTTP API and frontend for getting fuel prices. The API returns todays, yesterdays, and tomorrows price, and a translated message (danish or english) describing the prices. Created to be used together with an iOS shortcut/Siri, so it can be used while driving. The frontend consumes the API to create the yesterday/today/tomorrow view, which also displays if the price has changed during the day.",
+      "description": "Shows today's fuel prices from OK, how they changed since yesterday, and a chart of past prices. There is also an API that returns the prices with a short message in Danish or English. I made it for an iOS shortcut, so I can ask Siri about the price while driving. Written in Go.",
       "disabled": false,
       "images": [
         {
-          "file": "fuelprices-curl.webp",
+          "file": "fuelprices-today.webp",
           "width": 600,
-          "height": 586,
-          "alt": "Screenshot of curl output"
+          "height": 446,
+          "alt": "Screenshot of today's fuel prices"
         },
         {
-          "file": "fuelprices-website.webp",
+          "file": "fuelprices-history.webp",
           "width": 600,
-          "height": 585,
-          "alt": "Screenshot of fuelprices website"
+          "height": 446,
+          "alt": "Screenshot of a chart of past fuel prices"
         }
       ],
       "dates": {
